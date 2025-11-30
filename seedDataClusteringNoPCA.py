@@ -10,23 +10,21 @@ y = fullData["variety"]
 scaler = sk.preprocessing.StandardScaler()
 scaledX = scaler.fit_transform(X)
 
-
+wcss = []
 
 for i in range(0,10):
     kmeans = sk.cluster.KMeans(n_clusters=3)
     cluster_labels = kmeans.fit_predict(X)
+    wcss.append(kmeans.inertia_)
 
 
+    #cm = sk.metrics.cluster.contingency_matrix(y, cluster_labels)
+    
+print(wcss)
 
-    cm = sk.metrics.cluster.contingency_matrix(y, cluster_labels)
-
-    with open("noScalingentropies.txt", "a") as f:
-        f.write(str(cm))
-        f.write("\n")
-
-fig = plt.figure()
-colours=["red","green","blue"]
-markers = ['o', 'x', '^']
-for i in range(0, X.shape[0]):
-    plt.scatter(X.iloc[i]["length"], X.iloc[i]["width"], marker = markers[y[i]-1], color = colours[cluster_labels[i]])
-plt.show()
+# fig = plt.figure()
+# colours=["red","green","blue"]
+# markers = ['o', 'x', '^']
+# for i in range(0, X.shape[0]):
+#     plt.scatter(X.iloc[i]["length"], X.iloc[i]["width"], marker = markers[y[i]-1], color = colours[cluster_labels[i]])
+# plt.show()
