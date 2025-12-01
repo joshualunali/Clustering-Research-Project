@@ -10,23 +10,55 @@ y = fullData["variety"]
 scaler = sk.preprocessing.StandardScaler()
 scaledX = scaler.fit_transform(X)
 
-pca = sk.decomposition.PCA(n_components=5)
+pca = sk.decomposition.PCA(n_components=2)
 X_pca = pca.fit_transform(scaledX)
+
+pcawcss = []
+pcasilhouettes = []
+pcacm = []
+
+wcss = []
+silhouettes = []
+cm = []
 
 for i in range(0,10):
     kmeans = sk.cluster.KMeans(n_clusters=3)
     cluster_labels = kmeans.fit_predict(X_pca)
+    pcacm.append (sk.metrics.cluster.contingency_matrix(y, cluster_labels))
+    pcawcss.append(kmeans.inertia_)
+    pcasilhouettes.append(sk.metrics.silhouette_score(X, cluster_labels))
+    
+for i in range(0,10):
+    kmeans = sk.cluster.KMeans(n_clusters=3)
+    cluster_labels = kmeans.fit_predict(X)
+    cm.append (sk.metrics.cluster.contingency_matrix(y, cluster_labels))
+    wcss.append(kmeans.inertia_)
+    silhouettes.append(sk.metrics.silhouette_score(X, cluster_labels))
+    
+print("PCA contingency matrices:")
+for matrix in pcacm:
+    print(f"{matrix}\n")
+print("\nPCA SSE values:")
+for sse in pcawcss:
+    print(f"{sse}")
+print("\nPCA Silhouette Scores")
+for silhouette in pcasilhouettes:
+    print(f"{silhouette}")
 
-    cm = sk.metrics.cluster.contingency_matrix(y, cluster_labels)
+print("\nNon-PCA contingency matrices:")
+for matrix in cm:
+    print(f"{matrix}\n")
+print("\nNon-PCA SSE values:")
+for sse in wcss:
+    print(f"{sse}")
+print("\nNon-PCA Silhouette Scores")
+for silhouette in silhouettes:
+    print(f"{silhouette}")
 
-    with open("PCAentropies.txt", "a") as f:
-        f.write(str(cm))
-        f.write("\n")
-
-fig = plt.figure()
-colours=["red","green","blue"]
-markers = ['o', 'x', '^']
-for i in range(0, X_pca.shape[0]):
-    plt.scatter(X_pca[i][0], X_pca[i][1], marker = markers[y[i]-1], color = colours[cluster_labels[i]])
-plt.show()
+# fig = plt.figure()
+# colours=["red","green","blue"]
+# markers = ['o', 'x', '^']
+# for i in range(0, X_pca.shape[0]):
+#     plt.scatter(X_pca[i][0], X_pca[i][1], marker = markers[y[i]-1], color = colours[cluster_labels[i]])
+# plt.show()
 

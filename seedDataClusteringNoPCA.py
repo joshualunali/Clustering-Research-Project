@@ -11,16 +11,17 @@ scaler = sk.preprocessing.StandardScaler()
 scaledX = scaler.fit_transform(X)
 
 wcss = []
-
+silhouette = []
 for i in range(0,10):
     kmeans = sk.cluster.KMeans(n_clusters=3)
     cluster_labels = kmeans.fit_predict(X)
+    silhouette.append(sk.metrics.silhouette_score(X, cluster_labels))
     wcss.append(kmeans.inertia_)
 
 
     #cm = sk.metrics.cluster.contingency_matrix(y, cluster_labels)
     
-print(wcss)
+print(silhouette)
 
 # fig = plt.figure()
 # colours=["red","green","blue"]
