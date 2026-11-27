@@ -38,9 +38,9 @@ for i in range(0,10):
 print("PCA contingency matrices:")
 for matrix in pcacm:
     print(f"{matrix}\n")
-print("\nPCA SSE values:")
-for sse in pcawcss:
-    print(f"{sse}")
+print("\nPCA score values:")
+for score in pcawcss:
+    print(f"{score}")
 print("\nPCA Silhouette Scores")
 for silhouette in pcasilhouettes:
     print(f"{silhouette}")
@@ -48,9 +48,9 @@ for silhouette in pcasilhouettes:
 print("\nNon-PCA contingency matrices:")
 for matrix in cm:
     print(f"{matrix}\n")
-print("\nNon-PCA SSE values:")
-for sse in wcss:
-    print(f"{sse}")
+print("\nNon-PCA score values:")
+for score in wcss:
+    print(f"{score}")
 print("\nNon-PCA Silhouette Scores")
 for silhouette in silhouettes:
     print(f"{silhouette}")
